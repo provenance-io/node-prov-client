@@ -16,3 +16,7 @@ This will most likely run up against rate limits. To avoid this and just look at
 ```jsx
 const accountValue = await sumBalances[(accounts[0]], provenanceClient, useFetch);
 ```
+
+## Fetch vs. RPC Node
+
+The main function can support fetch or RPC Node queries. To change this, supply the `main()` execution in `index.ts` with `true` (uses fetch) or `false` (uses RPC node)
