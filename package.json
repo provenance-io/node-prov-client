@@ -1,0 +1,21 @@
+{
+  "name": "cosmos-project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "sum": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "@cosmjs/proto-signing": "^0.37.0",
+    "@cosmjs/stargate": "^0.37.0",
+    "@cosmjs/tendermint-rpc": "^0.37.0",
+    "protobufjs": "^7.5.4",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "ts-node": "^10.9.2"
+  }
+}
