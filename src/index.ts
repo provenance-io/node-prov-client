@@ -17,14 +17,14 @@ async function main(useFetch = false) {
   //----------------------------------------------------------
   console.log('Querying accounts for attribute "asset.connect.figure.pb"...');
   const assetQuery = useFetch
-    ? await provenanceClient.getFirstAccountsByAttributeWithFetch(
+    ? await provenanceClient.getAllAccountsByAttributeWithFetch(
         "asset.connect.figure.pb"
       )
-    : await provenanceClient.getFirstAttributeAccountsWithCustomModuleRPCQuery(
+    : await provenanceClient.getAllAttributeAccountsWithCustomModuleRPCQuery(
         "asset.connect.figure.pb"
       );
-  const accountsTotal = assetQuery.pagination.total;
-  console.log(`Found ${accountsTotal} accounts. Continuing with the first 100`);
+  const accountsTotal = assetQuery.total;
+  console.log(`Found ${accountsTotal} accounts.`);
   const accounts = assetQuery.accounts;
   console.log(separator);
 
@@ -33,20 +33,14 @@ async function main(useFetch = false) {
   //----------------------------------------------------------
   console.log('Querying accounts for attribute "account.connect.figure.pb"...');
   const assetAccountsQuery = useFetch
-    ? await provenanceClient.getFirstAccountsByAttributeWithFetch(
+    ? await provenanceClient.getAllAccountsByAttributeWithFetch(
         "account.connect.figure.pb"
       )
-    : await provenanceClient.getFirstAttributeAccountsWithCustomModuleRPCQuery(
+    : await provenanceClient.getAllAttributeAccountsWithCustomModuleRPCQuery(
         "account.connect.figure.pb"
       );
-  const assetAccountsTotal = assetAccountsQuery.pagination.total;
-  console.log(
-    `Found ${assetAccountsTotal} accounts. Continuing with ${
-      Number(assetAccountsTotal) > 100
-        ? "the first 100"
-        : assetAccountsQuery.pagination.total
-    }`
-  );
+  const assetAccountsTotal = assetAccountsQuery.total;
+  console.log(`Found ${assetAccountsTotal} accounts.`);
 
   //----------------------------------------------------------
   // Concat the returned addresses

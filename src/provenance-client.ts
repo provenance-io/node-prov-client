@@ -161,7 +161,7 @@ export class ProvenanceRPCClient {
         hasMore = false;
       }
     }
-    return allAccounts;
+    return { accounts: allAccounts, total: allAccounts.length };
   }
 
   /**
