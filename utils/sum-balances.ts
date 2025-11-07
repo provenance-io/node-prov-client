@@ -42,7 +42,9 @@ export async function sumBalances(
                     nav: nav.price,
                     updatedBlockHeight: nav.updated_block_height || "0",
                   });
-
+                  console.log(
+                    `Adding value for ${scopeId}: ${nav.price.amount} ${nav.price.denom}`
+                  );
                   // Add to total
                   accountValue.total.amount = (
                     BigInt(accountValue.total.amount) + BigInt(nav.price.amount)

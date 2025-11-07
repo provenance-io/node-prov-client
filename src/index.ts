@@ -57,6 +57,9 @@ async function main(useFetch = false) {
   //----------------------------------------------------------
   // For each address, fetch the balances
   //----------------------------------------------------------
+  console.log(
+    `Summing balances for ${accounts.length}. This will take a few minutes. Please be patient.`
+  );
   const accountValue = await sumBalances(accounts, provenanceClient, useFetch);
   console.log(
     `Total Value: ${new Intl.NumberFormat("en", {
