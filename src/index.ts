@@ -62,14 +62,9 @@ async function main(useFetch = false) {
   );
   const accountValue = await sumBalances(accounts, provenanceClient, useFetch);
   console.log(
-    `Total Value: ${new Intl.NumberFormat("en", {
-      style: "currency",
-      currency: "USD",
-      minimumSignificantDigits: 2,
-      maximumSignificantDigits: 2,
-    }).format(
-      Number(accountValue.total.amount)
-    )} ${accountValue.total.denom.toUpperCase()}`
+    `Total Value: $${
+      accountValue.total.amount
+    } ${accountValue.total.denom.toUpperCase()}`
   );
   console.log(`Total NFTs: ${accountValue.nfts.length}`);
 }

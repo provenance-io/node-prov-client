@@ -47,7 +47,8 @@ export async function sumBalances(
                   );
                   // Add to total
                   accountValue.total.amount = (
-                    BigInt(accountValue.total.amount) + BigInt(nav.price.amount)
+                    BigInt(accountValue.total.amount) +
+                    BigInt(nav.price.amount) / BigInt(1000)
                   ).toString();
                 }
               } catch (e) {
