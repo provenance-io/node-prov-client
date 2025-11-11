@@ -3,7 +3,7 @@ import { ProvenanceRPCClient } from "./provenance-client.ts";
 import { sumBalances } from "../utils/sum-balances.ts";
 
 const provenanceClient = new ProvenanceRPCClient({
-  rpcEndpoint: "https://rpc.provenance.io:443",
+  rpcEndpoint: "http://localhost:26657",
   chainId: "pio-mainnet-1",
   gasPrice: GasPrice.fromString("1nhash"),
   prefix: "pb",

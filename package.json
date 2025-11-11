@@ -5,7 +5,8 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "sum": "ts-node src/index.ts"
+    "sum": "ts-node src/index.ts",
+    "test": "ts-node src/test-get-all.ts"
   },
   "dependencies": {
     "@cosmjs/proto-signing": "^0.37.0",

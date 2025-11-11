@@ -12,6 +12,8 @@ import {
   encodePageRequest,
   concatUint8Arrays,
 } from "../utils/encode-page-request.ts";
+import { decodeAllBalancesResponse } from "../utils/decode-balances.response.ts";
+import { encodeAllBalancesRequest } from "../utils/encode-all-balances-request.ts";
 
 interface ProvenanceClientConfig {
   rpcEndpoint: string;
@@ -20,7 +22,7 @@ interface ProvenanceClientConfig {
   prefix?: string; // Address prefix (default: "pb" for provenance)
 }
 
-const fetchBaseUrl = `https://api.provenance.io`;
+const fetchBaseUrl = "http://localhost:1317";
 
 export class ProvenanceRPCClient {
   private rpcEndpoint: string;
@@ -49,12 +51,12 @@ export class ProvenanceRPCClient {
   /**
    * Query all account balances
    */
-  async getAllBalances(address: string): Promise<readonly Coin[]> {
-    const client = await this.getQueryClient();
-    const balances = await client.getAllBalances(address);
-    client.disconnect();
-    return balances;
-  }
+  // async getAllBalances(address: string): Promise<readonly Coin[]> {
+  //   const client = await this.getQueryClient();
+  //   const balances = await client.getAllBalances(address);
+  //   client.disconnect();
+  //   return balances;
+  // }
 
   /**
    * Query account details
@@ -103,6 +105,48 @@ export class ProvenanceRPCClient {
   }
 
   /**
+   * Query all account balances with a custom query. Stargate relies on
+   * an RPC that can't handle the amount of calls we are making
+   */
+  async getAllBalances(
+    address: string
+  ): Promise<{ balances: Coin[]; total: number }> {
+    const allBalances: Coin[] = [];
+    let nextKey: Uint8Array | undefined = undefined;
+    let hasMore = true;
+
+    while (hasMore) {
+      let result;
+      // Field 1 = attribute_name (string)
+      const nameBytes = encodeString(1, address);
+      // Field 2 = pagination (PageRequest message)
+      const requestData = encodeAllBalancesRequest(address, nextKey);
+
+      result = await this.queryCustomModule(
+        "/cosmos.bank.v1beta1.Query/AllBalances",
+        requestData
+      );
+
+      const decoded = decodeAllBalancesResponse(result!.value);
+      allBalances.push(...(decoded.balances as Coin[]));
+
+      // Check if there are more results
+      if (decoded.pagination && decoded.pagination.next_key) {
+        // Decode base64 back to bytes
+        nextKey = new Uint8Array(
+          atob(decoded.pagination.next_key)
+            .split("")
+            .map((c) => c.charCodeAt(0))
+        );
+        hasMore = true;
+      } else {
+        hasMore = false;
+      }
+    }
+    return { balances: allBalances, total: allBalances.length };
+  }
+
+  /**
    * Get raw client for advanced queries
    */
   async getRawClient() {
@@ -132,7 +176,7 @@ export class ProvenanceRPCClient {
       // Field 99 = pagination (PageRequest message)
       let paginationBytes: Uint8Array = new Uint8Array();
       if (nextKey) {
-        paginationBytes = encodePageRequest(nextKey);
+        paginationBytes = encodePageRequest(nextKey, undefined, 99);
       }
       const requestData = concatUint8Arrays([nameBytes, paginationBytes]);
 
