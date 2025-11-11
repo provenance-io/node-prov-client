@@ -15,11 +15,7 @@ export async function sumBalances(
   for (const a of accounts) {
     const balances = await provenanceClient.getAllBalances(a);
     if (balances.length > 0) {
-      const smallBalances = balances.filter((b) => b.denom.startsWith("nft"));
-      const checkBalances =
-        smallBalances.length > 0 ? smallBalances[0] : balances[0];
-      // Process balances, checking for NFT denoms (starts with nft)
-      for (const balance of [checkBalances as Coin]) {
+      for (const balance of balances) {
         if (balance.denom && balance.denom.startsWith("nft")) {
           const parts = balance.denom.split("/");
           if (parts.length === 2) {

@@ -61,6 +61,7 @@ async function main(useFetch = false) {
     `Summing balances for ${accounts.length}. This will take a few minutes. Please be patient.`
   );
   const accountValue = await sumBalances(accounts, provenanceClient, useFetch);
+  console.log(`Total nfts Queried: ${accountValue.nfts.length}`);
   console.log(
     `Total Value: $${
       accountValue.total.amount
