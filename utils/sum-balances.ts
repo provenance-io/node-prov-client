@@ -61,7 +61,7 @@ export async function sumBalances(
   provenanceClient: ProvenanceRPCClient,
   useFetch: boolean,
   balancesConcurrency: number = 20,
-  navConcurrency: number = 30
+  navConcurrency: number = 40
 ): Promise<AccountValue> {
   const accountValue: AccountValue = {
     address: "",
@@ -71,7 +71,7 @@ export async function sumBalances(
 
   // Fetch account balances with concurrency limit
   const balancesTasks: Array<() => Promise<BalancesResponse>> = accounts.map(
-    (account) => () => {
+    (account) => async () => {
       return provenanceClient
         .getAllBalances(account)
         .then((result) => {

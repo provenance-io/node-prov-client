@@ -12,6 +12,7 @@ const provenanceClient = new ProvenanceRPCClient({
 const separator = "-----------------------------------------------";
 
 async function main(useFetch = false) {
+  console.time("Sum execution timer");
   //----------------------------------------------------------
   // Query for accounts with attribute asset.connect.figure.pb
   //----------------------------------------------------------
@@ -68,6 +69,7 @@ async function main(useFetch = false) {
     } ${accountValue.total.denom.toUpperCase()}`
   );
   console.log(`Total NFTs: ${accountValue.nfts.length}`);
+  console.timeEnd("Sum execution timer");
 }
 
 main(false);
