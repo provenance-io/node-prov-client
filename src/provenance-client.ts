@@ -49,7 +49,9 @@ export class ProvenanceRPCClient {
   }
 
   /**
-   * Query all account balances
+   * Query all account balances. The Stargate client will only
+   * return 100, it doesn't actually loop through all existing
+   * balances. Hence, we created our own custom query
    */
   // async getAllBalances(address: string): Promise<readonly Coin[]> {
   //   const client = await this.getQueryClient();
