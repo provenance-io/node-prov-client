@@ -4,7 +4,11 @@ import {
   Tendermint37Client,
   type AbciQueryResponse,
 } from "@cosmjs/tendermint-rpc";
-import type { AccountsResponse, NAVResponse } from "./types.ts";
+import type {
+  AccountsResponse,
+  BalancesResponse,
+  NAVResponse,
+} from "./types.ts";
 import { encodeString } from "../utils/encode-string.ts";
 import { decodeAttributesResponse } from "../utils/decode-attributes-response.ts";
 import { decodeNavResponse } from "../utils/decode-nav-response.ts";
@@ -22,6 +26,8 @@ interface ProvenanceClientConfig {
   prefix?: string; // Address prefix (default: "pb" for provenance)
 }
 
+// Note: Change to the fetch endpoint of your choice. If running provenance locally,
+// you can use this value.
 const fetchBaseUrl = "http://localhost:1317";
 
 export class ProvenanceRPCClient {
@@ -110,7 +116,7 @@ export class ProvenanceRPCClient {
    * Query all account balances with a custom query. Stargate relies on
    * an RPC that can't handle the amount of calls we are making
    */
-  async getAllBalances(
+  async getAllBalancesWithCustomModuleRPCQuery(
     address: string
   ): Promise<{ balances: Coin[]; total: number }> {
     const allBalances: Coin[] = [];
@@ -219,6 +225,34 @@ export class ProvenanceRPCClient {
       encodeString(1, scopeID)
     );
     return decodeNavResponse(rawResponse.value) as NAVResponse;
+  }
+
+  /**
+   * Get all Account Balances with fetch
+   */
+  async getAllAccountBalancesWithFetch(address: string) {
+    const getAccountBalances = async (url: URL) => {
+      const response = await fetch(url);
+      return (await response.json()) as BalancesResponse;
+    };
+    const url = new URL(
+      `${fetchBaseUrl}/cosmos/bank/v1beta1/balances/${address}`
+    );
+    const response = await getAccountBalances(url);
+    let key = response.pagination.next_key;
+    const total = Number(response.pagination.total);
+    const balances = response.balances;
+    while (key) {
+      const nextUrl = url;
+      nextUrl.searchParams.set("pagination.key", key);
+      const next = await getAccountBalances(nextUrl);
+      balances.concat(next.balances);
+      key = next.pagination.next_key;
+    }
+    return {
+      balances,
+      total,
+    };
   }
 
   /**

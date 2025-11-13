@@ -1,3 +1,5 @@
+import type { Coin } from "@cosmjs/proto-signing";
+
 export type Pagination = {
   next_key?: string;
   total: string;
@@ -9,10 +11,7 @@ export type AccountsResponse = {
 };
 
 export type BalancesResponse = {
-  balances: {
-    denom: string;
-    amount: string;
-  }[];
+  balances: Coin[];
   pagination: Pagination;
 };
 

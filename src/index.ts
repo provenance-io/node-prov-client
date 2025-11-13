@@ -3,6 +3,8 @@ import { ProvenanceRPCClient } from "./provenance-client.ts";
 import { sumBalances } from "../utils/sum-balances.ts";
 
 const provenanceClient = new ProvenanceRPCClient({
+  // Note: Change to the RPC endpoint of your choice. If running provenance locally,
+  // you can use this value.
   rpcEndpoint: "http://localhost:26657",
   chainId: "pio-mainnet-1",
   gasPrice: GasPrice.fromString("1nhash"),
@@ -72,4 +74,6 @@ async function main(useFetch = false) {
   console.timeEnd("Sum execution timer");
 }
 
+// Note: Set to true to use fetch instead of RPC. This has not been fully tested. If there are
+// any issues, please reach out to the Provenance team.
 main(false);
